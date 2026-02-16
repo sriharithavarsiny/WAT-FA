@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrightPath Learning</title>
+
+<style>
+/* ===== GLOBAL RESET ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  display:flex;
+  min-height:100vh;
+  background: linear-gradient(120deg,#0f2027,#203a43,#2c5364);
+  color:white;
+  overflow:hidden;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  width:220px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(15px);
+  padding:30px 20px;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.sidebar h2{
+  text-align:center;
+  margin-bottom:20px;
+  letter-spacing:2px;
+}
+
+.sidebar button{
+  padding:12px;
+  border:none;
+  background:rgba(255,255,255,0.1);
+  color:white;
+  border-radius:8px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.sidebar button:hover{
+  background:#00c6ff;
+  transform:translateX(5px);
+}
+
+/* ===== MAIN CONTENT ===== */
+.main{
+  flex:1;
+  padding:40px;
+  overflow-y:auto;
+}
+
+/* ===== PAGES ===== */
+.section{
+  display:none;
+  animation:fade 0.6s ease;
+}
+
+.section.active{
+  display:block;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* ===== HOME ===== */
+.hero{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  min-height:70vh;
+}
+
+.hero-text{
+  max-width:500px;
+}
+
+.hero h1{
+  font-size:40px;
+  margin-bottom:20px;
+}
+
+.hero p{
+  line-height:1.6;
+  opacity:0.85;
+}
+
+.hero img{
+  width:300px;
+  animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-20px);}
+}
+
+/* ===== INSTRUCTORS ===== */
+.instructor-wrapper{
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+  margin-top:30px;
+}
+
+.profile{
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  padding:25px;
+  border-radius:15px;
+  text-align:center;
+  transition:0.4s;
+}
+
+.profile:hover{
+  transform:scale(1.05);
+  background: rgba(0,198,255,0.3);
+}
+
+.profile h3{
+  margin-bottom:8px;
+}
+
+.profile span{
+  font-size:14px;
+  opacity:0.8;
+}
+
+/* ===== COURSES ===== */
+.course-list{
+  margin-top:20px;
+}
+
+.course-item{
+  padding:15px;
+  background: rgba(255,255,255,0.08);
+  margin-bottom:15px;
+  border-radius:10px;
+  transition:0.3s;
+}
+
+.course-item:hover{
+  background:#00c6ff;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  margin-top:50px;
+  opacity:0.6;
+  font-size:13px;
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>BrightPath</h2>
+  <button onclick="openSection('home')">Home</button>
+  <button onclick="openSection('courses')">Courses</button>
+  <button onclick="openSection('instructors')">Instructors</button>
+  <button onclick="openSection('contact')">Contact</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- HOME -->
+  <div id="home" class="section active">
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Learn Smarter. Grow Faster.</h1>
+        <p>
+          BrightPath provides interactive online learning experiences designed
+          to build real-world skills and boost career confidence.
+        </p>
+      </div>
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+    </div>
+  </div>
+
+  <!-- COURSES -->
+  <div id="courses" class="section">
+    <h1>Our Courses</h1>
+    <div class="course-list">
+      <div class="course-item">Full Stack Web Development</div>
+      <div class="course-item">UI/UX Design Fundamentals</div>
+      <div class="course-item">Data Science & Analytics</div>
+      <div class="course-item">Artificial Intelligence Basics</div>
+    </div>
+  </div>
+
+  <!-- INSTRUCTORS -->
+  <div id="instructors" class="section">
+    <h1>Our Expert Instructors</h1>
+    <div class="instructor-wrapper">
+      <div class="profile">
+        <h3>Hepzibah</h3>
+        <span>Frontend Specialist</span>
+      </div>
+      <div class="profile">
+        <h3>Haritha</h3>
+        <span>UX Research Mentor</span>
+      </div>
+      <div class="profile">
+        <h3>Sujitha</h3>
+        <span>Data Analytics Coach</span>
+      </div>
+      <div class="profile">
+        <h3>Sofiya</h3>
+        <span>AI & ML Trainer</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="contact" class="section">
+    <h1>Contact Us</h1>
+    <p>Email: support@brightpath.com</p>
+    <p>Phone: +91 9876543210</p>
+  </div>
+
+  <footer>
+    © 2026 BrightPath Learning Platform
+  </footer>
+
+</div>
+
+<script>
+function openSection(id){
+  document.querySelectorAll(".section").forEach(sec=>{
+    sec.classList.remove("active");
+  });
+  document.getElementById(id).classList.add("active");
+}
+</script>
+
+</body>
+</html>
